@@ -86,8 +86,8 @@ inline Str json(char running) {
     char line[4][96];
     for (int i = 0; i < 2; ++i) { slotLine((char)('a' + i), running, line[0], sizeof(line[0])); texts += item(texts, kAboutSlotModel[i], web::Json::quote(line[0])); }
     const Str name(1, (char)(other - 'a' + 'A'));
-    texts += item(texts, kAboutButtonModel, web::Json::quote("Reboot and use slot " + name));
-    texts += item(texts, kSlotAskModel, web::Json::quote("Reboot head unit and use slot " + name + "?"));
+    texts += item(texts, kAboutButtonModel, web::Json::quote("Reiniciar com a versão " + name));
+    texts += item(texts, kSlotAskModel, web::Json::quote("Reiniciar a unidade com a versão " + name + "?"));
     if (loggingLines(line)) for (int i = 0; i < 4; ++i) texts += item(texts, kLogModel[i], web::Json::quote(line[i]));
     return "{\"values\":{" + values + "},\"gauges\":{" + gauges + "},\"buttons\":{" + buttons + "},\"greyed\":[" + grey + "],\"texts\":{" + texts + "},\"lists\":{" + lists + "}}";
 }

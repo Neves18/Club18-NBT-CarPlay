@@ -249,16 +249,130 @@ ENGLISH = {
     302: 'Could not queue the uninstall',
     303: '(no entries)',
 }
+# European Portuguese (iDrive language code pt). Keep the upstream text IDs intact.
+PORTUGUESE = {
+    1: 'CarPlay / Android Auto',
+    2: 'Ligar telefone por USB',
+    3: 'Nenhum telefone ligado',
+    4: 'A iniciar ...',
+    5: 'Dispositivo ligado',
+    6: 'Volte a ligar o telefone',
+    7: 'Dispositivo incompatível',
+    8: 'Serviço inativo',
+    9: 'Ligue apenas o telefone',
+    10: 'Modo de imagem',
+    11: 'Ecrã dividido',
+    12: 'Ecrã inteiro',
+    13: 'Dica: 16:9 + ecrã dividido',
+    14: 'Ecrã largo: menos nítido',
+    15: 'Para mudar: retire o cabo',
+    16: 'Ecrã dividido (ativo)',
+    17: 'Ecrã inteiro (ativo)',
+    18: 'Modo de imagem guardado',
+    19: 'Reiniciar serviço',
+    20: 'A reiniciar serviço',
+    21: 'Reiniciar sistema',
+    22: 'Reiniciar a unidade agora?',
+    23: 'Reiniciar agora',
+    24: 'A reiniciar ...',
+    25: 'Aguarde 30 s após arranque',
+    26: 'Reinício já em curso',
+    27: 'Volte a abrir a página',
+    28: 'Servidor de diagnóstico inacessível',
+    29: 'Reinício recusado pela unidade',
+    30: 'Servidor de diagnóstico sem resposta',
+    31: 'Iniciar no arranque: sim',
+    32: 'Iniciar no arranque: não',
+    33: 'Definição guardada',
+    34: 'Iniciar no arranque',
+    35: 'Mostrar painel no arranque: sim',
+    36: 'Mostrar painel no arranque: não',
+    37: 'Mostrar painel no arranque',
+    38: 'Descodificador: Software',
+    39: 'Descodificador: Hardware',
+    40: 'Descodificador',
+    41: 'Painel: largura total',
+    42: 'Painel: pequeno',
+    43: 'Painel: só viagem',
+    44: 'Painel: só veículo',
+    45: 'Tamanho do painel',
+    46: 'Reinicie o sistema',
+    50: 'Definições',
+    52: 'Repor',
+    53: 'Repor todas as definições?',
+    54: 'Sim',
+    55: 'Não',
+    56: 'Reiniciar',
+    57: 'Apple CarPlay',
+    58: 'Android Auto',
+    59: 'Ouvir CarPlay / Android Auto',
+    60: 'Ouvir Apple CarPlay',
+    61: 'Ouvir Android Auto',
+    62: 'Definições',
+    63: 'Definições',
+    67: 'Prima OPTION para',
+    68: 'Definições.',
+    69: 'Definições.',
+    79: 'Definições.',
+    80: 'Opções *: aplicar após Sistema > Reiniciar',
+    109: 'Mantenha BACK premido',
+    110: 'para voltar ao iDrive.',
+    144: 'Informações',
+    145: 'NBT AACP, CarPlay e Android Auto para BMW NBT',
+    146: '© 2026 Valentin Radu. Todos os direitos reservados.',
+    147: 'https://github.com/valinet/nbt-android-auto',
+    148: 'Software gratuito, apenas para uso não comercial.',
+    150: 'Reiniciar com a versão A',
+    151: 'Reiniciar com a versão B',
+    152: 'Reiniciar a unidade com a versão A?',
+    153: 'Reiniciar a unidade com a versão B?',
+    162: 'Registos',
+    163: '* Aplicar após reiniciar',
+    204: 'Navegação estimada',
+    205: 'Repor aprendizagem da navegação estimada',
+    206: 'Repor aprendizagem da navegação estimada?',
+    230: 'Ligações',
+    231: 'Ecrã',
+    232: 'Som',
+    233: 'Comandos',
+    234: 'Navegação',
+    235: 'Sistema',
+    236: 'Por cabo (USB)',
+    237: 'Sem fios (Bluetooth e Wi-Fi)',
+    238: 'Usar CarPlay / Android Auto por USB com:',
+    240: 'Gerir dispositivos USB',
+    241: 'Esquecer os seguintes dispositivos USB:',
+    242: 'OK',
+    243: 'Usar CarPlay / Android Auto sem fios com:',
+    245: 'Gerir dispositivos Bluetooth',
+    251: 'Abrir sessão automaticamente',
+    252: 'Reinicie a unidade para aplicar as alterações.',
+    257: 'Manter telefone ligado',
+    263: 'Modo de ecrã',
+    268: 'Lado do condutor',
+    269: 'Aspeto sugerido',
+    277: 'Painel de informações',
+    282: 'Mostrar volume',
+    284: 'Método de reprodução',
+    285: 'Encaminhar botões durante a sessão',
+    290: 'Encaminhar botões',
+    298: 'Aplicação BMW',
+    299: 'Opções de programador',
+    300: 'Desinstalar',
+    301: 'Desinstalar CarPlay / Android Auto?',
+    302: 'Não foi possível agendar a desinstalação',
+    303: '(sem dispositivos)',
+}
 # "Android Auto DPI" (Developer Options, user 2026-12-08): the gauge's text by its value, 100 .. 200 in 10 DPI steps
 # (aa_entry_plugin.cpp kDpi: DPI_FIRST + step)
 DPI_FIRST = 164
-for texts, row in ((ENGLISH, 'Android Auto DPI: %d'), (GERMAN, 'Android Auto DPI: %d')):
+for texts, row in ((ENGLISH, 'Android Auto DPI: %d'), (GERMAN, 'Android Auto DPI: %d'), (PORTUGUESE, 'Android Auto DPI: %d')):
     for i in range(11):
         texts[DPI_FIRST + i] = row % (100 + 10 * i)
 # "Audio gain" (Sound, user 2026-12-08): the gauge's text by its value, -24 .. +24 dB in 3 dB steps
 # (aa_entry_plugin.cpp kGain: GAIN_FIRST + step; 175 .. 191, 183 = 0 dB)
 GAIN_FIRST = 175
-for texts, prefix in ((ENGLISH, 'Audio gain'), (GERMAN, 'Lautstaerke')):
+for texts, prefix in ((ENGLISH, 'Audio gain'), (GERMAN, 'Lautstaerke'), (PORTUGUESE, 'Ganho de áudio')):
     for i in range(17):
         db = -24 + 3 * i
         texts[GAIN_FIRST + i] = '%s: %s dB' % (prefix, '0' if db == 0 else '%+d' % db)
@@ -268,7 +382,7 @@ for texts, prefix in ((ENGLISH, 'Audio gain'), (GERMAN, 'Lautstaerke')):
 HOLD_PAD = 30   # 20 until 2026-12-04 (car: "Device connected" lost its "Devi")
 HOLD_FIRST = 70
 HOLD_STATUS = (2, 3, 4, 5, 6, 7, 8, 9, 46)
-for texts in (GERMAN, ENGLISH):
+for texts in (GERMAN, ENGLISH, PORTUGUESE):
     for i, base in enumerate(HOLD_STATUS):
         texts[HOLD_FIRST + i] = ' ' * HOLD_PAD + texts[base].strip() if texts[base].strip() else texts[base]
     # the two lines under the status, where the settings are (user 2026-12-04): "Press OPTION for" (67), then
@@ -278,7 +392,7 @@ for texts in (GERMAN, ENGLISH):
 languages = ['de', 'en-UK', 'en-US', 'es-US', 'es-ES', 'fr-FR', 'fr-CA', 'it', 'pt', 'ru']
 with zipfile.ZipFile(output / 'NbtAndroidAuto_ALL_Texts.zip', 'w', zipfile.ZIP_DEFLATED) as archive:
     for language in languages:
-        texts = GERMAN if language == 'de' else ENGLISH
+        texts = GERMAN if language == 'de' else PORTUGUESE if language == 'pt' else ENGLISH
         body = '100000=' + language + '\n' + ''.join('%d=%s\n' % (k, v) for k, v in sorted(texts.items()))
         archive.writestr(language + '.txt', body)
 with zipfile.ZipFile(output / 'NbtAndroidAuto_ALL_Images.zip', 'w'):

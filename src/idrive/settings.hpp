@@ -46,6 +46,7 @@ static inline char slotSelected() {
 }
 // "Reboot and use slot A / B": the slot file (replaced in one step) and that slot's mark cleared (another try)
 static inline void slotChoose(char slot) {
+    if(slot!='a'&&slot!='b')return;  // reject invalid slot before constructing a path
     char p[160],t[168];
     snprintf(p,sizeof(p),"%s%sslot",g_top,kPkgDir);snprintf(t,sizeof(t),"%s.tmp",p);
     const int fd=open(t,O_WRONLY|O_CREAT|O_TRUNC,0644);
@@ -125,16 +126,16 @@ const Box kBoxes[]={{712,793,kFlagBackOff,false},{721,796,kFlagSw,true},{722,797
                     {3301,3302,kFlagWebServer,true},{3304,3305,kFlagSshServer,true},{4404,4405,kFlagSpeed,true},
                     {4407,4408,kFlagAltOverlay,true}};
 const int kBoxCount=sizeof(kBoxes)/sizeof(kBoxes[0]);
-// "Forward buttons" (page 50): a list, each row a tick of its own (its flag there: ticked), its name and what it does
+// "Encaminhar botões" (page 50): a list, each row a tick of its own (its flag there: ticked), its name and what it does
 struct Forward { Flag flag; const char* title; const char* about; };
-const Forward kForwards[]={{kFlagMediaPhone,"MEDIA button","Opens current music app"},
-                           {kFlagTelCp,"TEL button","Opens the phone's dialer app"},
-                           {kFlagNavPhone,"NAV button","Opens current navigation app"},
-                           {kFlagPushHome,"Controller long press","Opens home screen in CarPlay / Android Auto"}};
+const Forward kForwards[]={{kFlagMediaPhone,"Botão MEDIA","Abre a aplicação de música atual"},
+                           {kFlagTelCp,"Botão TEL","Abre a aplicação de telefone"},
+                           {kFlagNavPhone,"Botão NAV","Abre a aplicação de navegação atual"},
+                           {kFlagPushHome,"Premir comando longamente","Abre o ecrã inicial no CarPlay / Android Auto"}};
 const int kForwardCount=sizeof(kForwards)/sizeof(kForwards[0]);
 const unsigned kForwardList=4170, kForwardListModel=4171, kForwardListAction=4172;
-// rows greyed out while another flag is there (set) or not (!set): "Phone button shows Favourites first" while the
-// telephone is always kept (the CarPlay-only call mode only), "Show speed limit" while the directions are off, Dead
+// rows greyed out while another flag is there (set) or not (!set): "Botão PHONE mostra primeiro os favoritos" while the
+// telephone is always kept (the CarPlay-only call mode only), "Mostrar limite de velocidade" while the directions are off, Dead
 // reckoning without the car's GPS
 struct Greyed { unsigned checkbox; Flag flag; bool set; };
 const Greyed kGreyed[]={{845,kFlagBtOn,true},{4403,kFlagNavOff,true},{3100,kFlagCarGps,false}};
@@ -151,88 +152,88 @@ const int kGreyedCount=sizeof(kGreyed)/sizeof(kGreyed[0]);
 struct Choice { const char* file; const char* name; int n, def; unsigned base, page; bool stays;
                 const char* const* values; const char* const* shown; const char* const* titles; const char* const* about; };
 const char* const kOpenValues[]={"never","startup","always"};      // nbt_knob (openMode)
-const char* const kOpenShown[]={"Never","Only at startup","Always"};
-const char* const kOpenAbout[]={"Session is never brought to front after starting",
-                                "Bring session to front only at iDrive startup",
-                                "Brings session to front as it starts at all times"};
+const char* const kOpenShown[]={"Nunca","Só no arranque","Sempre"};
+const char* const kOpenAbout[]={"Nunca abre automaticamente a sessão",
+                                "Abre a sessão apenas ao iniciar o iDrive",
+                                "Abre a sessão sempre que esta inicia"};
 const char* const kGainValues[]={"-24","-21","-18","-15","-12","-9","-6","-3","0","3","6","9","12","15","18","21","24"}; // dB
 const char* const kSideValues[]={"auto","left","right"};           // native_service (drive_side)
-const char* const kSideShown[]={"Automatic","Left-hand","Right-hand"};
-const char* const kSideTitles[]={"Automatic","Left-hand drive","Right-hand drive"};
-const char* const kSideAbout[]={"Adjusts image based on steering wheel positioning","Driver sits on the left",
-                                "Driver sits on the right"};
+const char* const kSideShown[]={"Automático","Esquerda","Direita"};
+const char* const kSideTitles[]={"Automático","Volante à esquerda","Volante à direita"};
+const char* const kSideAbout[]={"Adapta a imagem à posição do volante","Condutor à esquerda",
+                                "Condutor à direita"};
 const char* const kSchemeValues[]={"auto","day","night"};          // patch 57: night mode
-const char* const kSchemeShown[]={"Automatic","Always Light","Always Dark"};
-const char* const kSchemeAbout[]={"Suggests dark mode when the headlights are on","Suggests light mode at all times",
-                                  "Suggests dark mode at all times"};
+const char* const kSchemeShown[]={"Automático","Sempre claro","Sempre escuro"};
+const char* const kSchemeAbout[]={"Sugere modo escuro com os faróis ligados","Sugere sempre modo claro",
+                                  "Sugere sempre modo escuro"};
 const char* const kAudioSourceValues[]={"f3","f6"};                // native_service (audio_source_f6)
-const char* const kAudioSourceShown[]={"Automatic","Legacy"};
-const char* const kAudioSourceAbout[]={"Override Online Entertainment (F3)","Override Rear-seat Entertainment (F6)"};
+const char* const kAudioSourceShown[]={"Automático","Alternativo"};
+const char* const kAudioSourceAbout[]={"Usa entretenimento online (F3)","Usa entretenimento traseiro (F6)"};
 const char* const kVolumeValues[]={"bmw","compact","off"};         // nbt_decoder: the volume popup
-const char* const kVolumeShown[]={"Regular","Compact","Disabled"};
-const char* const kVolumeAbout[]={"Displays a BMW-like overlay over the image","Displays a compact overlay at the top of the image",
-                                  "Does not show any overlay on the image"};
+const char* const kVolumeShown[]={"Normal","Compacto","Desativado"};
+const char* const kVolumeAbout[]={"Mostra uma barra de volume sobre a imagem","Mostra uma barra compacta no topo",
+                                  "Não mostra barra de volume"};
 const char* const kLayoutValues[]={"full","split","mini"};         // native_service, nbt_carplay, nbt_decoder
-const char* const kLayoutShown[]={"Full screen","Split screen","MINI"};
-const char* const kLayoutAbout[]={"1280x480, session's image covers entire display",
-                                  "800x480, iDrive split screen fits on the right",
-                                  "Session's image leaves the rounded edges free"};
+const char* const kLayoutShown[]={"Ecrã inteiro","Ecrã dividido","MINI"};
+const char* const kLayoutAbout[]={"1280x480, imagem ocupa todo o ecrã",
+                                  "800x480, painel iDrive à direita",
+                                  "Imagem deixa livres as margens arredondadas"};
 const char* const kBtValues[]={"auto","always"};                   // boot.sh (maintain-bt-on)
-const char* const kBtShown[]={"Automatic","Always"};
-const char* const kBtAbout[]={"Maintains connection only for Android Auto","Maintains connection for CarPlay and Android Auto"};
+const char* const kBtShown[]={"Automático","Sempre"};
+const char* const kBtAbout[]={"Mantém ligação apenas no Android Auto","Mantém ligação no CarPlay e Android Auto"};
 const char* const kOverlayValues[]={"trip","vehicle","all","none"}; // nbt_decoder's box, as nbt_knob's overlaySet()
-const char* const kOverlayShown[]={"Trip","Vehicle","All","None"};
-const char* const kOverlayTitles[]={"Trip computer","Vehicle information","All of the above","None"};
-const char* const kOverlayAbout[]={"Shows start time, duration, distance, average consumption and average speed",
-                                   "Shows range, fuel level, consumption, temperatures and battery voltage",
-                                   "Shows all data above in a larger box","Do not overlay any information over the stream"};
+const char* const kOverlayShown[]={"Viagem","Veículo","Tudo","Nenhum"};
+const char* const kOverlayTitles[]={"Computador de bordo","Informações do veículo","Todas as informações","Nenhum"};
+const char* const kOverlayAbout[]={"Hora, duração, distância, consumo e velocidade média",
+                                   "Autonomia, combustível, consumo, temperaturas e bateria",
+                                   "Mostra todos os dados num painel maior","Não mostra informações sobre a imagem"};
 const char* const kBmwValues[]={"back","menu","fav8","none"};      // nbt_knob: the car's icon in CarPlay / Android Auto
-const char* const kBmwShown[]={"Send BACK","Send MENU","Shortcut 8","Do nothing"};
-const char* const kBmwTitles[]={"Send BACK","Send MENU","Trigger shortcut 8","Do nothing"};
-const char* const kBmwAbout[]={"Go back to the previous screen in iDrive","Opens iDrive's main menu",
-                               "Press button 8 on the user programmable row",
-                               "The session will remain on screen"};
-const Choice kChoices[]={{"open-on-connect","Bring session to front",3,1,4000,46,false,kOpenValues,kOpenShown,kOpenShown,kOpenAbout},
-                         {"drive-side","Driver side",3,0,4020,48,false,kSideValues,kSideShown,kSideTitles,kSideAbout},
-                         {"color-scheme","Suggested Appearance",3,0,4040,49,false,kSchemeValues,kSchemeShown,kSchemeShown,kSchemeAbout},
-                         {"audio-source","Playback method",2,0,4060,57,false,kAudioSourceValues,kAudioSourceShown,kAudioSourceShown,kAudioSourceAbout},
-                         {"decoder.volpill","Show volume changes",3,0,4080,64,false,kVolumeValues,kVolumeShown,kVolumeShown,kVolumeAbout},
-                         {"mini-screen","Layout",3,0,4100,69,false,kLayoutValues,kLayoutShown,kLayoutShown,kLayoutAbout},
-                         {"maintain-bt-on","Keep phone connected",2,0,4120,72,false,kBtValues,kBtShown,kBtShown,kBtAbout},
-                         {"panel-at-start","Overlay",4,3,4140,74,false,kOverlayValues,kOverlayShown,kOverlayTitles,kOverlayAbout},
-                         {"bmw-app","BMW app should",4,0,4160,76,false,kBmwValues,kBmwShown,kBmwTitles,kBmwAbout}};
+const char* const kBmwShown[]={"Premir BACK","Premir MENU","Atalho 8","Nada"};
+const char* const kBmwTitles[]={"Premir BACK","Premir MENU","Ativar atalho 8","Nada"};
+const char* const kBmwAbout[]={"Volta ao ecrã anterior do iDrive","Abre menu principal do iDrive",
+                               "Ativa botão programável 8",
+                               "A sessão permanece no ecrã"};
+const Choice kChoices[]={{"open-on-connect","Abrir sessão automaticamente",3,1,4000,46,false,kOpenValues,kOpenShown,kOpenShown,kOpenAbout},
+                         {"drive-side","Lado do condutor",3,0,4020,48,false,kSideValues,kSideShown,kSideTitles,kSideAbout},
+                         {"color-scheme","Aspeto sugerido",3,0,4040,49,false,kSchemeValues,kSchemeShown,kSchemeShown,kSchemeAbout},
+                         {"audio-source","Método de reprodução",2,0,4060,57,false,kAudioSourceValues,kAudioSourceShown,kAudioSourceShown,kAudioSourceAbout},
+                         {"decoder.volpill","Mostrar volume",3,0,4080,64,false,kVolumeValues,kVolumeShown,kVolumeShown,kVolumeAbout},
+                         {"mini-screen","Modo de ecrã",3,0,4100,69,false,kLayoutValues,kLayoutShown,kLayoutShown,kLayoutAbout},
+                         {"maintain-bt-on","Manter telefone ligado",2,0,4120,72,false,kBtValues,kBtShown,kBtShown,kBtAbout},
+                         {"panel-at-start","Painel de informações",4,3,4140,74,false,kOverlayValues,kOverlayShown,kOverlayTitles,kOverlayAbout},
+                         {"bmw-app","Aplicação BMW",4,0,4160,76,false,kBmwValues,kBmwShown,kBmwTitles,kBmwAbout}};
 const int kChoiceCount=sizeof(kChoices)/sizeof(kChoices[0]);
-// "Overlay" opens page 74, whose first row (a name and its value, as the rows above) opens the options' page 78;
+// "Painel de informações" opens page 74, whose first row (a name and its value, as the rows above) opens the options' page 78;
 // ids as a row's from its base
 const unsigned kOverlayRow=4150, kOverlayPage=78;
-const char* const kOverlayRowName="Overlay the following info:";
+const char* const kOverlayRowName="Informações a mostrar:";
 static inline unsigned choiceList(const Choice& c) { return c.base+7; }
 static inline unsigned choiceListModel(const Choice& c) { return c.base+8; }
 static inline unsigned choiceListAction(const Choice& c) { return c.base+9; }
 // Four of them are not one file with the value (choiceGet / choiceSet keep each consistent):
-//   "Playback method" (kAudioSourceChoice): the main audio source the phone's sound plays as, F3 (iDrive's Online
+//   "Método de reprodução" (kAudioSourceChoice): the main audio source the phone's sound plays as, F3 (iDrive's Online
 //     Entertainment 1, input_multich_0, the default: Automatic) or F6 (Online Entertainment 2, input_stereo_1, as
 //     until 2026-12-06: Legacy), for a car without sound on F3. native_service reads audio-source once at its start
 //     (so: after a reboot). With F6 this plugin still takes over Multimedia's Online Entertainment row.
-//   "Show volume changes" (kVolumeChoice): Regular (BMW's popup, no file), Compact (decoder.volpill: PR 148's top
+//   "Mostrar volume" (kVolumeChoice): Regular (BMW's popup, no file), Compact (decoder.volpill: PR 148's top
 //     pill) or Disabled (decoder.novolume); nbt_decoder reads each file every second.
-//   "Layout" (kLayoutChoice): Full screen (no file), Split screen (split800: the 800x480 picture at the left, iDrive's
+//   "Modo de ecrã" (kLayoutChoice): Full screen (no file), Split screen (split800: the 800x480 picture at the left, iDrive's
 //     own on the right) or MINI (mini-screen: 1200x480 in the middle), as boot.sh, nbt_carplay, native_service and
 //     nbt_decoder read them; MINI wins when both are there. From the next connection (native_service's
 //     layout_session).
 //   "Keep telephone connected over Bluetooth" (kBtChoice): Always is maintain-bt-on, Automatic none (the CarPlay-only
 //     call mode; an Android Auto session keeps the telephone anyway); boot.sh at the next boot.
-//   "Overlay" (kOverlayChoice): nbt_decoder's trip / vehicle box, with the files nbt_knob's overlaySet() keeps for the
+//   "Painel de informações" (kOverlayChoice): nbt_decoder's trip / vehicle box, with the files nbt_knob's overlaySet() keeps for the
 //     cluster's overlay menu: None = no panel-at-start; All = decoder.panelsize "full"; Vehicle = decoder.panelpage2
 //     (the small box on its second page); Trip = neither. The session that runs follows at once
 //     (/fs/ram3/nbt-aa-panel-off, nbt-aa-panel-page2).
 const int kAudioSourceChoice=3, kVolumeChoice=4, kLayoutChoice=5, kBtChoice=6, kOverlayChoice=7;   // indexes in kChoices
-// "Audio gain" (Sound, user 2026-12-08): a gauge (component 930).
+// "Ganho de áudio" (Sound, user 2026-12-08): a gauge (component 930).
 // Its raGaugeModel 933 holds the level in dB (-24 .. +24, increment 3, as the XML says); its changeAction 1111 fires
 // on every rotary step so the plugin writes kGainLive in RAM (polled every 50 ms by cp_audio / aa_media_out) and
 // updates text model 932 ("Audio gain: +3 dB", texts 175 .. 191) in real time; raAction 931 commits audio-gain on
 // flash (none for 0 dB) and removes kGainLive. As a Choice for choiceGet / choiceSet, without actions or option models.
-const Choice kGain={"audio-gain","Audio gain",17,8,0,0,false,kGainValues,0,0,0};
+const Choice kGain={"audio-gain","Ganho de áudio",17,8,0,0,false,kGainValues,0,0,0};
 const unsigned kGainAction=931, kGainChangeAction=1111, kGainModel=933, kGainTextModel=932, kGainText=175;
 const int kGainMin=-24, kGainStep=3;
 const char* const kGainLive="/fs/ram3/nbt-aa-gain";
@@ -283,6 +284,7 @@ static inline int choiceGet(const Choice& c) {
     return c.def;
 }
 static inline void choiceSet(const Choice& c,int i) {
+    if(i<0||i>=c.n)return;  // do not touch stored settings for invalid selections
     char path[128];pkgPath(c.file,path,sizeof(path));
     if(&c==&kChoices[kLayoutChoice]){   // (flagWrite drops the old anamorph file with split800)
         flagWrite(kFlagSplit,i==1);
@@ -314,6 +316,7 @@ static inline void choiceSet(const Choice& c,int i) {
     close(fd);
 }
 static inline void writeGainLive(int i) {
+    if(i<0||i>=kGain.n)return;  // validate before opening/truncating the live value
     char live[160],tmp[168];snprintf(live,sizeof(live),"%s%s",g_top,kGainLive);snprintf(tmp,sizeof(tmp),"%s.tmp",live);
     const int fd=open(tmp,O_WRONLY|O_CREAT|O_TRUNC,0644);
     if(fd<0)return;
@@ -344,14 +347,14 @@ static inline void logCount(const char* dir,int* sessions,long long* bytes) {
 const char* const kLogActive="/fs/ram3/nbt-aa-logging";
 const unsigned kListenAction=703, kListenModel=791, kResetYes=731, kResetNo=732, kRebootNo=734;
 // the device lists of Connections (devices.hpp): their components, raListModels and raActions (a push carries the row);
-// "Manage USB devices": its OK; "Manage Bluetooth devices": the button's action and the focus events that open
+// "Gerir dispositivos USB": its OK; "Gerir dispositivos Bluetooth": the button's action and the focus events that open
 // iDrive's own Bluetooth page, used in turn (iDrive refuses a focus event from its 11th use on)
 const unsigned kUsbList=4420, kUsbListModel=4421, kUsbListAction=4422;
 const unsigned kForgetList=4425, kForgetListModel=4426, kForgetListAction=4427, kForgetOk=4429;
 const unsigned kBtList=4430, kBtListModel=4431, kBtListAction=4432;
 // the line under a device list that has no rows, and its text model (the web page shows it by that)
 const unsigned kUsbEmpty=5010, kForgetEmpty=5011, kBtEmpty=5012, kUsbEmptyModel=6072, kForgetEmptyModel=6073, kBtEmptyModel=6074;
-const char* const kNoEntries="(no entries)";
+const char* const kNoEntries="(sem dispositivos)";
 const unsigned kManageBtAction=4434, kManageBtEvent=4440, kManageBtEvents=10;
 // --- what a control does, for both
 static inline bool boxTicked(int i) { return flagSet(kBoxes[i].flag)==kBoxes[i].tickedWhenSet; }
@@ -394,7 +397,7 @@ static inline bool loggingLines(char line[4][96]) {
     logCount(dir,&sessions,&bytes);
     pkgPath("logs.prev",dir,sizeof(dir));
     logCount(dir,&sessions,&bytes);
-    snprintf(line[0],96,"%s",on&&active?"Logging since the last start":on?"Logging starts after a reboot":"Logging stops after a reboot");
+    snprintf(line[0],96,"%s",on&&active?"Registos desde o último arranque":on?"Logging starts after a reboot":"Logging stops after a reboot");
     snprintf(line[1],96,"Sessions logged: %d",sessions);
     snprintf(line[2],96,"Space used: %.1f MB of %lld MB",bytes/1048576.0,kLogLimit/1048576);
     struct statvfs fs;

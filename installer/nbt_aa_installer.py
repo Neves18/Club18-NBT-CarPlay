@@ -53,7 +53,7 @@ try:
 except ImportError:  # shown nicely by the GUI / CLI below
     paramiko = None
 
-APP_NAME = 'NBT Android Auto Installer'
+APP_NAME = 'Club18 NBT — CarPlay / Android Auto (DEV)'
 DEFAULT_HOST = '169.254.199.99'
 RT_DIR = '/var/opt/hmi/data/rw/NbtAndroidAutoRT'
 PLUGIN_DIR = '/var/opt/hmi/data/rw/Plugins/NbtAndroidAuto'
@@ -334,8 +334,49 @@ T = {
 }
 
 
+# A edição Club18 usa português por omissão; mantém os idiomas de origem.
+PT = {
+    'host': 'Endereço IP do NBT', 'port': 'Porta', 'user': 'Utilizador',
+    'password': 'Palavra-passe', 'install': 'Instalar / atualizar',
+    'uninstall': 'Desinstalar', 'logs': 'Guardar registos', 'reboot': 'Reiniciar NBT',
+    'intro': 'Edição de desenvolvimento. Não instale no carro sem validação em bancada. Escolha o método USB ou ENET.',
+    'confirm_uninstall': 'Remover mesmo o CarPlay / Android Auto do NBT? Atenção: nesta versão pode perder o acesso SSH pela porta 31.',
+    'confirm_reboot': 'Reiniciar mesmo a unidade NBT?',
+    'done_install': 'Concluído. Reinicie o iDrive de forma segura; depois mantenha BACK premido.',
+    'done_uninstall': 'Desinstalação agendada para o próximo arranque.',
+    'done_uninstall_now': 'Removido. Reinicie o iDrive.',
+    'busy': 'Aguarde ...', 'rebooting': 'A reiniciar a unidade NBT ...',
+    'reboot_no_bin': 'nbt_reset não instalado; a tentar reinício por ENET ...',
+    'gateway_searching': 'A procurar o gateway do carro (HSFZ) ...',
+    'gateway_found': 'Gateway encontrado: %s',
+    'gateway_none': 'Gateway não encontrado. Verifique o cabo ENET, a ignição ou a palavra-passe SSH.',
+    'reboot_via_gateway': 'A enviar o reinício pelo gateway %s ...',
+    'rebooted': 'A unidade NBT está a reiniciar.',
+    'no_paramiko': 'Falta o pacote Python paramiko: pip install paramiko',
+    'error': 'Erro', 'slot': 'Slot A/B', 'slot_auto': 'O que não está ativo (recomendado)',
+    'slot_target': 'A instalar no slot %s (ativo: %s)', 'slot_none': 'Nenhum',
+    'slot_done': 'Slot %s concluído; será utilizado no próximo arranque.',
+    'slot_staged_auto': 'Atualização preparada no slot não ativo; será aplicada no próximo arranque.',
+    'slot_staged': 'Atualização preparada para o slot %s; será aplicada no próximo arranque.',
+    'logs_pending': 'A versão %s está instalada mas ainda não ativa. Reinicie antes de guardar novos registos.',
+    'old_payload': 'Pacote anterior ao sistema de slots. Volte a compilá-lo com make_payload.py.',
+    'srm': 'Instalar com SRM (apenas sem REMOTE_HMI; pode substituir configuração existente)',
+    'srm_none': 'O pacote não contém ficheiros SRM. É necessário recompilar.',
+    'srm_done': 'Ficheiros SRM instalados.', 'srm_removed': 'Ficheiros SRM removidos, se existiam.',
+    'method': 'Método', 'method_ssh': 'SSH (unidade NBT)', 'method_usb': 'Pen USB',
+    'usb_target': 'Unidade USB ou pasta', 'browse': 'Procurar ...', 'refresh': 'Atualizar',
+    'usb_format': 'Formatar primeiro em FAT32 (apaga TODOS os dados)',
+    'usb_write': 'Preparar atualização USB', 'usb_need_target': 'Escolha a unidade USB ou uma pasta.',
+    'usb_need_slot': 'Escolha o slot A ou B.',
+    'confirm_format': 'Formatar %s em FAT32? TODOS os dados serão apagados.',
+    'usb_done': 'Ficheiro preparado. Edição DEV: não introduza no BMW sem validação em bancada.',
+}
+
 def tr(key):
-    return T[key][0 if GERMAN else 1]
+    language = os.environ.get('CLUB18_LANG', 'pt-PT').lower()
+    if language.startswith('pt'):
+        return PT[key]
+    return T[key][0 if language.startswith('de') or (language == 'auto' and GERMAN) else 1]
 
 
 class InstallError(Exception):
@@ -682,7 +723,7 @@ def format_fat32(root, log=print):
     letter = drive_root[0].upper()
     if letter == 'C':
         raise InstallError('refusing to format C:')
-    info0 = volume_info(drive_root)
+    _, info0 = check_drive(drive_root, allow_unformatted=True)
     if info0 and info0.get('total', 0) > 32 * 1024 ** 3:
         raise InstallError('%s is larger than 32 GB; Windows built-in tools only format FAT32 up to 32 GB '
                            '(use a smaller stick or a third-party FAT32 formatter)' % drive_root)
@@ -730,6 +771,8 @@ def format_fat32(root, log=print):
 def write_usb_update(target, manifest, slot=None, srm=False, action='install', log=print,
                      format_first=False, allow_fixed=False):
     """Build the selected SWIP update and write it atomically as UPD12345.BIN to a folder or formatted USB drive."""
+    if action not in ('install', 'uninstall'):
+        raise InstallError('Unsupported USB action')
     name = USB_BIN
     if action == 'uninstall':
         data = build_swip_update(manifest, action='uninstall')
@@ -738,10 +781,20 @@ def write_usb_update(target, manifest, slot=None, srm=False, action='install', l
             slot = 'auto'
         data = build_swip_update(manifest, slot, srm)
     root, info = check_drive(target, allow_fixed=allow_fixed, allow_unformatted=format_first)
+    if (Path(root) / 'disable_aacp.txt').exists():
+        raise InstallError('Pen de recuperação detetada: utilize outra unidade.')
     if format_first:
         info = format_fat32(root, log)
     elif info['fs'].upper() != FAT32:
-        log('warning: %s is %s, not FAT32; the head unit may not read the update file' % (root, info['fs']))
+        if _windows_drive_root(root):
+            raise InstallError('A pen tem de estar em FAT32; não foi escrito nada.')
+        log('warning: folder output; verify FAT32 on the actual stick before any vehicle test')
+    if info.get('free', 0) < len(data):
+        raise InstallError('Espaço livre insuficiente para a atualização.')
+    for item in Path(root).iterdir():
+        upper = item.name.upper()
+        if upper.startswith('UPD') and upper.endswith('.BIN') and upper != USB_BIN:
+            raise InstallError('Existe outra atualização na pasta: %s. Utilize uma pen dedicada.' % item.name)
     digest = hashlib.sha256(data).hexdigest()
     if action == 'uninstall':
         detail = 'uninstall'
@@ -1324,8 +1377,8 @@ def run_gui(args):
         roots = [d['root'] for d in list_drives(removable_only=True)
                  if not d.get('total') or d['total'] >= SIZE_MIN]
         usb_combo.configure(values=roots)
-        if roots and not fields['usb_target'].get().strip():
-            fields['usb_target'].set(roots[0])
+        if fields['usb_target'].get().strip() and _windows_drive_root(fields['usb_target'].get()) and fields['usb_target'].get() not in roots:
+            fields['usb_target'].set('')
 
     def browse_usb():
         initial = fields['usb_target'].get().strip()
@@ -1380,6 +1433,13 @@ def run_gui(args):
                 messagebox.showerror(tr('error'), tr('usb_need_target'))
                 return
             do_format = bool(fields['format'].get())
+            if srm and action == 'install' and not messagebox.askyesno(APP_NAME,
+                    'SRM substitui a configuração existente. Confirma que REMOTE_HMI está desativado e que tem meios de recuperação?',
+                    icon='warning', default='no'):
+                return
+            if (Path(target) / USB_BIN).exists() and not do_format and not messagebox.askyesno(
+                    APP_NAME, 'Substituir o atual UPD12345.BIN nesta unidade?', icon='warning', default='no'):
+                return
             if do_format and not messagebox.askyesno(APP_NAME, tr('confirm_format') % target,
                                                      icon='warning', default='no'):
                 return
@@ -1440,7 +1500,7 @@ def run_gui(args):
         threading.Thread(target=work, daemon=True).start()
 
     def do_uninstall():
-        if messagebox.askyesno(APP_NAME, tr('confirm_uninstall')):
+        if messagebox.askyesno(APP_NAME, tr('confirm_uninstall'), icon='warning', default='no'):
             start('uninstall')
 
     def do_logs():
@@ -1506,6 +1566,12 @@ def run_gui(args):
         log('%s: payload: %s' % (tr('error'), exc))
     if paramiko is None:
         log(tr('no_paramiko'))
+    def on_close():
+        if working:
+            messagebox.showwarning(APP_NAME, 'Operação em curso. Aguarde até terminar.')
+        else:
+            root.destroy()
+    root.protocol('WM_DELETE_WINDOW', on_close)
     pump()
     root.mainloop()
 

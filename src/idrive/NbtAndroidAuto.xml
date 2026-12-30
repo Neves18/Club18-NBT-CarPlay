@@ -324,16 +324,16 @@
            textModel 759: the title of iDrive's option panel. -->
       <terminalUI action="726" id="13" textModel="759">
         <components>
-          <label id="41" model="761" text="                              Connect phone via USB"/>
+          <label id="41" model="761" text="                              Ligar telefone por USB"/>
           <!-- the session's stage (user 2026-12-07, English only, free text): in place of label 41 on two lines while a
                session is being set up (native_service, nbt_carplay, oneplus_native write /fs/ram3/nbt-aa-step); the
                second line stays empty otherwise (plugin) -->
           <label id="1084" model="1086" text=""><properties><property id="3" value="false"/></properties></label>
           <label id="1085" model="1087" text=""/>
-          <label id="848" model="762" text="                              Press OPTION for"/>
-          <label id="849" model="763" text="                              Settings."/>
-          <label id="987" model="988" text="                              Hold BACK to go to"/>
-          <label id="989" model="990" text="                              previous screen in iDrive."/>
+          <label id="848" model="762" text="                              Prima OPTION para"/>
+          <label id="849" model="763" text="                              Definições."/>
+          <label id="987" model="988" text="                              Mantenha BACK premido"/>
+          <label id="989" model="990" text="                              para voltar ao iDrive."/>
           <!-- BMW's blue sides of this page type, left ("press MENU to exit") and right; off with the lines while the
                phone's picture is up (plugin, holdLines). Position 0, 0 is at 22, 68 of the display -->
           <image id="5100" model="6100"><properties><property id="9" value="320"/><property id="10" value="480"/><property id="20" value="-22"/><property id="21" value="-68"/></properties></image>
@@ -342,25 +342,25 @@
         <!-- OPTION in Android Auto / CarPlay (user 2026-11-28): iDrive's option panel of this state (as hmiStates'
              optionComponents in BMW's RHMI layouts), only Settings: page 40, BACK there goes back to this page -->
         <optionComponents>
-          <button id="829" action="704" model="758" text="Settings"/>
+          <button id="829" action="704" model="758" text="Definições"/>
         </optionComponents>
       </terminalUI>
       <!-- Settings (OPTION on the main page): one page per topic (owner 2026-12-21) -->
-      <hmiState id="40" parentId="13" textModel="751" text="Settings">
+      <hmiState id="40" parentId="13" textModel="751" text="Definições">
         <components>
-          <button id="4450" action="4451" model="6000" text="Connections"/>
-          <button id="4452" action="4453" model="6001" text="Display"/>
-          <button id="4454" action="4455" model="6002" text="Sound"/>
-          <button id="4456" action="4457" model="6003" text="Interaction"/>
-          <button id="4458" action="4459" model="6004" text="Navigation"/>
-          <button id="825" action="715" model="6005" text="System"/>
+          <button id="4450" action="4451" model="6000" text="Ligações"/>
+          <button id="4452" action="4453" model="6001" text="Ecrã"/>
+          <button id="4454" action="4455" model="6002" text="Som"/>
+          <button id="4456" action="4457" model="6003" text="Comandos"/>
+          <button id="4458" action="4459" model="6004" text="Navegação"/>
+          <button id="825" action="715" model="6005" text="Sistema"/>
         </components>
       </hmiState>
       <!-- Connections: which devices are used, per USB device and per Bluetooth phone (src/idrive/devices.hpp) -->
-      <hmiState id="65" parentId="40" textModel="6000" text="Connections">
+      <hmiState id="65" parentId="40" textModel="6000" text="Ligações">
         <components>
-          <button id="4462" action="4463" model="6006" text="Wired (uses USB)"/>
-          <button id="4464" action="4465" model="6007" text="Wireless (uses Bluetooth and Wi-Fi)"/>
+          <button id="4462" action="4463" model="6006" text="Por cabo (USB)"/>
+          <button id="4464" action="4465" model="6007" text="Sem fios (Bluetooth e Wi-Fi)"/>
           <!-- open-on-connect: never / (none) / always, nbt_knob -->
           <list id="4000" model="4001" action="4002"/>
           <!-- maintain-bt-on present: Always; absent: the CarPlay-only call mode; boot.sh, from the next boot -->
@@ -368,49 +368,49 @@
         </components>
       </hmiState>
       <!-- USB: the list is filled by the plugin (one row per learned device: a tick and its name; a row's push switches usb/<id>.on) -->
-      <hmiState id="70" parentId="65" textModel="6006" text="Wired (uses USB)">
+      <hmiState id="70" parentId="65" textModel="6006" text="Por cabo (USB)">
         <components>
-          <label id="5000" model="6008" text="Use CarPlay / Android Auto over USB with:"><properties><property id="1" value="false"/><property id="2" value="false"/></properties></label>
+          <label id="5000" model="6008" text="Usar CarPlay / Android Auto por USB com:"><properties><property id="1" value="false"/><property id="2" value="false"/></properties></label>
           <list id="4420" model="4421" action="4422"><properties><property id="6" value="41,*"/></properties></list>
           <!-- an empty list: this line instead, grey and selectable as iDrive's own "(empty)" rows; shown by the plugin (property 3) -->
-          <label id="5010" model="6072" text="(no entries)"><properties><property id="1" value="false"/><property id="3" value="false"/></properties></label>
+          <label id="5010" model="6072" text="(sem dispositivos)"><properties><property id="1" value="false"/><property id="3" value="false"/></properties></label>
           <!-- carplay.500ma: the iPhone is offered 500 mA instead of 1000 (cp_iap2.c), from the next connection -->
-          <checkbox id="2600" action="2601" model="2602" text="Limit supplied power for connected device"/>
-          <button id="4423" action="4424" model="6010" text="Manage USB devices"/>
+          <checkbox id="2600" action="2601" model="2602" text="Limitar alimentação do dispositivo"/>
+          <button id="4423" action="4424" model="6010" text="Gerir dispositivos USB"/>
         </components>
       </hmiState>
       <!-- Manage USB devices: a row's push marks it, OK forgets the marked ones and goes back -->
-      <hmiState id="73" parentId="70" textModel="6010" text="Manage USB devices">
+      <hmiState id="73" parentId="70" textModel="6010" text="Gerir dispositivos USB">
         <components>
-          <label id="5002" model="6011" text="Forget the following USB devices:"><properties><property id="1" value="false"/><property id="2" value="false"/></properties></label>
+          <label id="5002" model="6011" text="Esquecer os seguintes dispositivos USB:"><properties><property id="1" value="false"/><property id="2" value="false"/></properties></label>
           <list id="4425" model="4426" action="4427"><properties><property id="6" value="41,*"/></properties></list>
-          <label id="5011" model="6073" text="(no entries)"><properties><property id="1" value="false"/><property id="3" value="false"/></properties></label>
+          <label id="5011" model="6073" text="(sem dispositivos)"><properties><property id="1" value="false"/><property id="3" value="false"/></properties></label>
           <button id="4428" action="4429" model="6012" text="OK"/>
         </components>
       </hmiState>
       <!-- Wireless: the car's paired phones (nbt_knob's list), a row's push switches bt/<address>.on; the last row opens iDrive's own Bluetooth page (the focus events below) -->
-      <hmiState id="71" parentId="65" textModel="6007" text="Wireless (uses Bluetooth and Wi-Fi)">
+      <hmiState id="71" parentId="65" textModel="6007" text="Sem fios (Bluetooth e Wi-Fi)">
         <components>
-          <label id="5003" model="6013" text="Use CarPlay / Android Auto wirelessly with:"><properties><property id="1" value="false"/><property id="2" value="false"/></properties></label>
+          <label id="5003" model="6013" text="Usar CarPlay / Android Auto sem fios com:"><properties><property id="1" value="false"/><property id="2" value="false"/></properties></label>
           <list id="4430" model="4431" action="4432"><properties><property id="6" value="41,*"/></properties></list>
-          <label id="5012" model="6074" text="(no entries)"><properties><property id="1" value="false"/><property id="3" value="false"/></properties></label>
-          <button id="4433" action="4434" model="6015" text="Manage Bluetooth devices"/>
+          <label id="5012" model="6074" text="(sem dispositivos)"><properties><property id="1" value="false"/><property id="3" value="false"/></properties></label>
+          <button id="4433" action="4434" model="6015" text="Gerir dispositivos Bluetooth"/>
         </components>
       </hmiState>
       <!-- the selection pages: a list of the options (settings.hpp kChoices), a check mark at the chosen one -->
-      <hmiState id="46" parentId="65" textModel="6021" text="Bring session to front">
+      <hmiState id="46" parentId="65" textModel="6021" text="Abrir sessão automaticamente">
         <components>
           <list id="4007" model="4008" action="4009"/>
         </components>
       </hmiState>
-      <hmiState id="72" parentId="65" textModel="6027" text="Keep telephone connected">
+      <hmiState id="72" parentId="65" textModel="6027" text="Manter telefone ligado">
         <components>
           <list id="4127" model="4128" action="4129"/>
-          <label id="5013" model="6022" text="Reboot head unit for changes to take effect."><properties><property id="1" value="false"/><property id="2" value="false"/></properties></label>
+          <label id="5013" model="6022" text="Reinicie a unidade para aplicar as alterações."><properties><property id="1" value="false"/><property id="2" value="false"/></properties></label>
         </components>
       </hmiState>
       <!-- Display -->
-      <hmiState id="66" parentId="40" textModel="6001" text="Display">
+      <hmiState id="66" parentId="40" textModel="6001" text="Ecrã">
         <components>
           <!-- split800 / mini-screen (none: full screen), from the next connection -->
           <list id="4100" model="4101" action="4102"/>
@@ -422,128 +422,128 @@
           <list id="4140" model="4141" action="4142"/>
         </components>
       </hmiState>
-      <hmiState id="69" parentId="66" textModel="6033" text="Layout">
+      <hmiState id="69" parentId="66" textModel="6033" text="Modo de ecrã">
         <components>
           <list id="4107" model="4108" action="4109"/>
         </components>
       </hmiState>
-      <hmiState id="48" parentId="66" textModel="6038" text="Driver side">
+      <hmiState id="48" parentId="66" textModel="6038" text="Lado do condutor">
         <components>
           <list id="4027" model="4028" action="4029"/>
         </components>
       </hmiState>
-      <hmiState id="49" parentId="66" textModel="6039" text="Suggested Appearance">
+      <hmiState id="49" parentId="66" textModel="6039" text="Aspeto sugerido">
         <components>
           <list id="4047" model="4048" action="4049"/>
         </components>
       </hmiState>
       <!-- Overlay: the box's content (a row with its value, opens page 78), its side and the frame rate -->
-      <hmiState id="74" parentId="66" textModel="6047" text="Overlay">
+      <hmiState id="74" parentId="66" textModel="6047" text="Painel de informações">
         <components>
           <list id="4150" model="4151" action="4152"/>
           <!-- decoder.altoverlay: the box on the left, clear of the phone's navigation bar -->
-          <checkbox id="4406" action="4407" model="4408" text="Show overlay on the left side"/>
-          <checkbox id="833" action="723" model="798" text="Show frame rate"/>
+          <checkbox id="4406" action="4407" model="4408" text="Mostrar painel no lado esquerdo"/>
+          <checkbox id="833" action="723" model="798" text="Mostrar imagens por segundo"/>
         </components>
       </hmiState>
-      <hmiState id="78" parentId="74" textModel="6047" text="Overlay">
+      <hmiState id="78" parentId="74" textModel="6047" text="Painel de informações">
         <components>
           <list id="4147" model="4148" action="4149"/>
         </components>
       </hmiState>
       <!-- Sound -->
-      <hmiState id="67" parentId="40" textModel="6002" text="Sound">
+      <hmiState id="67" parentId="40" textModel="6002" text="Som">
         <components>
           <!-- its text by the phone (model 757); ticked while the main source is ours, a push asks nbt_knob for it -->
-          <checkbox id="828" action="703" model="791" textModel="757" text="Listen to CarPlay / Android Auto"/>
+          <checkbox id="828" action="703" model="791" textModel="757" text="Ouvir CarPlay / Android Auto"/>
           <!-- -24 .. +24 dB in 3 dB steps, heard while it is turned (changeAction 1111), text by the value -->
           <gauge action="931" changeAction="1111" id="930" model="933" textModel="932"/>
           <!-- decoder.volpill (Compact) / decoder.novolume (Disabled), none: BMW's popup; nbt_decoder -->
           <list id="4080" model="4081" action="4082"/>
           <!-- audio-source f6 (Legacy), none: F3; native_service at its start -->
           <list id="4060" model="4061" action="4062"/>
-          <checkbox id="902" action="903" model="904" text="Resume playback when session starts"/>
-          <checkbox id="1110" action="1108" model="1109" text="Always resume playback when displaying the image"/>
-          <checkbox id="836" action="733" model="786" text="Restore audio source when session ends"/>
+          <checkbox id="902" action="903" model="904" text="Retomar reprodução ao iniciar sessão"/>
+          <checkbox id="1110" action="1108" model="1109" text="Retomar reprodução ao mostrar imagem"/>
+          <checkbox id="836" action="733" model="786" text="Restaurar fonte de áudio no fim da sessão"/>
           <!-- prompts-mute; the same row is on Navigation -->
-          <checkbox id="1117" action="1115" model="1116" text="Mute audio when announcing navigation"/>
+          <checkbox id="1117" action="1115" model="1116" text="Silenciar áudio durante indicações de navegação"/>
         </components>
       </hmiState>
-      <hmiState id="64" parentId="67" textModel="6052" text="Show volume changes">
+      <hmiState id="64" parentId="67" textModel="6052" text="Mostrar volume">
         <components>
           <list id="4087" model="4088" action="4089"/>
         </components>
       </hmiState>
-      <hmiState id="57" parentId="67" textModel="6054" text="Playback method">
+      <hmiState id="57" parentId="67" textModel="6054" text="Método de reprodução">
         <components>
           <list id="4067" model="4068" action="4069"/>
-          <label id="5057" model="6053" text="Reboot head unit for changes to take effect."><properties><property id="1" value="false"/><property id="2" value="false"/></properties></label>
+          <label id="5057" model="6053" text="Reinicie a unidade para aplicar as alterações."><properties><property id="1" value="false"/><property id="2" value="false"/></properties></label>
         </components>
       </hmiState>
       <!-- Interaction -->
-      <hmiState id="68" parentId="40" textModel="6003" text="Interaction">
+      <hmiState id="68" parentId="40" textModel="6003" text="Comandos">
         <components>
-          <checkbox id="822" action="712" model="793" text="Hold BACK button to open CarPlay / Android Auto"/>
-          <checkbox id="905" action="906" model="907" text="Hold steering wheel voice button for Siri / Gemini"/>
+          <checkbox id="822" action="712" model="793" text="Manter BACK premido para abrir CarPlay / Android Auto"/>
+          <checkbox id="905" action="906" model="907" text="Manter botão de voz do volante premido para Siri / Gemini"/>
           <!-- touchpad: nbt_knob, looked at each time the picture is shown -->
-          <checkbox id="908" action="909" model="910" text="Use controller touchpad in CarPlay / Android Auto"/>
-          <button id="991" action="992" model="6055" text="Forward controller buttons when a session is running"/>
+          <checkbox id="908" action="909" model="910" text="Usar touchpad do comando no CarPlay / Android Auto"/>
+          <button id="991" action="992" model="6055" text="Encaminhar botões durante a sessão"/>
           <!-- bmw-app: menu / fav8 / none (none: BACK), nbt_knob at each push of the car's icon -->
           <list id="4160" model="4161" action="4162"/>
         </components>
       </hmiState>
       <!-- the forwarded buttons: a list, each row its own tick (settings.hpp kForwards: media-to-phone, tel-to-carplay, nav-to-phone, push-long-home; nbt_knob) -->
-      <hmiState id="50" parentId="68" textModel="6060" text="Forward buttons">
+      <hmiState id="50" parentId="68" textModel="6060" text="Encaminhar botões">
         <components>
           <list id="4170" model="4171" action="4172"/>
         </components>
       </hmiState>
-      <hmiState id="76" parentId="68" textModel="6068" text="BMW app">
+      <hmiState id="76" parentId="68" textModel="6068" text="Aplicação BMW">
         <components>
           <list id="4167" model="4168" action="4169"/>
         </components>
       </hmiState>
       <!-- Navigation -->
-      <hmiState id="58" parentId="40" textModel="6004" text="Navigation">
+      <hmiState id="58" parentId="40" textModel="6004" text="Navegação">
         <components>
           <!-- no cluster-nav-off: nbt_cluster draws, live -->
-          <checkbox id="1130" action="1131" model="1132" text="Show directions in cluster / HUD"/>
+          <checkbox id="1130" action="1131" model="1132" text="Mostrar indicações no painel / HUD"/>
           <!-- decoder.speedlimit "both": the phone map's speed limit sign; greyed out while the directions are off -->
-          <checkbox id="4403" action="4404" model="4405" text="Show speed limit"/>
-          <checkbox id="4409" action="1115" model="1116" text="Mute audio when announcing navigation"/>
+          <checkbox id="4403" action="4404" model="4405" text="Mostrar limite de velocidade"/>
+          <checkbox id="4409" action="1115" model="1116" text="Silenciar áudio durante indicações de navegação"/>
           <!-- car-gps-on, after a reboot -->
-          <checkbox id="3000" action="3001" model="3002" text="Offer CarPlay / Android Auto data from vehicle's GPS"/>
+          <checkbox id="3000" action="3001" model="3002" text="Fornecer GPS do veículo ao CarPlay / Android Auto"/>
           <!-- page 61; greyed out while the car's GPS is not offered -->
-          <button id="3100" action="3101" model="3102" text="Dead reckoning"/>
+          <button id="3100" action="3101" model="3102" text="Navegação estimada"/>
         </components>
       </hmiState>
       <!-- System -->
-      <hmiState id="42" parentId="40" textModel="6005" text="System">
+      <hmiState id="42" parentId="40" textModel="6005" text="Sistema">
         <components>
-          <button id="4460" action="4461" model="6069" text="Developer Options"/>
-          <button id="826" action="716" model="753" text="Reset"/>
-          <button id="86" action="80" model="82" text="Reboot"/>
-          <button id="1025" action="1026" model="1027" text="About"/>
-          <button id="4470" action="4471" model="6070" text="Uninstall"/>
+          <button id="4460" action="4461" model="6069" text="Opções de programador"/>
+          <button id="826" action="716" model="753" text="Repor"/>
+          <button id="86" action="80" model="82" text="Reiniciar"/>
+          <button id="1025" action="1026" model="1027" text="Informações"/>
+          <button id="4470" action="4471" model="6070" text="Desinstalar"/>
         </components>
       </hmiState>
       <!-- Developer Options: what is rarely needed (owner 2026-12-21) -->
-      <hmiState id="77" parentId="42" textModel="6069" text="Developer Options">
+      <hmiState id="77" parentId="42" textModel="6069" text="Opções de programador">
         <components>
-          <label id="900" model="901" text="Options marked * apply after System &gt; Reboot"><properties><property id="1" value="false"/><property id="2" value="false"/></properties></label>
-          <button id="1088" action="1089" model="1090" text="Logging"/>
+          <label id="900" model="901" text="Opções *: aplicar após Sistema &gt; Reiniciar"><properties><property id="1" value="false"/><property id="2" value="false"/></properties></label>
+          <button id="1088" action="1089" model="1090" text="Registos"/>
           <!-- web-server: iDrive in the browser (nbt_remote), at once and at every boot -->
-          <checkbox id="3300" action="3301" model="3302" text="Enable web interface on port 8000"/>
+          <checkbox id="3300" action="3301" model="3302" text="Ativar interface web na porta 8000"/>
           <!-- ssh-server: Dropbear and its sftp-server on the same port, through nbt_remote (docs/REMOTE.md) -->
-          <checkbox id="3303" action="3304" model="3305" text="Enable SSH and SFTP on port 8000"/>
+          <checkbox id="3303" action="3304" model="3305" text="Ativar SSH e SFTP na porta 8000"/>
           <!-- decoder.debuginteraction: the picture stays hidden, to watch what iDrive does on our pages -->
-          <checkbox id="835" action="725" model="789" text="Hide image"/>
-          <checkbox id="831" action="721" model="796" text="Decode picture in software *"/>
-          <checkbox id="832" action="722" model="797" text="Limit display rate to 30 FPS *"/>
+          <checkbox id="835" action="725" model="789" text="Ocultar imagem"/>
+          <checkbox id="831" action="721" model="796" text="Descodificar imagem por software *"/>
+          <checkbox id="832" action="722" model="797" text="Limitar a imagem a 30 FPS *"/>
           <!-- carplay.rounded, from the next connection -->
-          <checkbox id="838" action="736" model="788" text="Rounded corners in CarPlay"/>
+          <checkbox id="838" action="736" model="788" text="Cantos arredondados no CarPlay"/>
           <!-- favourites-first: the CarPlay-only call mode's PHONE key; greyed out while the telephone is always kept -->
-          <checkbox id="845" action="739" model="782" text="Phone button shows Favourites first"/>
+          <checkbox id="845" action="739" model="782" text="Botão PHONE mostra primeiro os favoritos"/>
           <!-- Android Auto's DPI, 100 .. 200 in steps of 10, text by the value; a change connects the phone again -->
           <gauge action="1105" id="1104" model="1107" textModel="1106"/>
         </components>
@@ -551,49 +551,49 @@
       <!-- Logging (user 2026-12-07): the checkbox, then in grey whether logging runs this start, the sessions logged,
            the space they take of the 20 MB kept and the storage's size (plugin, at each focus and each tick; hidden
            while logging is off and was off at this start), then the note on the * -->
-      <hmiState id="56" parentId="77" textModel="1090" text="Logging">
+      <hmiState id="56" parentId="77" textModel="1090" text="Registos">
         <components>
-          <checkbox id="1091" action="1092" model="1093" text="Enable persistent logging *"/>
-          <label id="1094" model="1098" text="Logging since the last start"><properties><property id="1" value="false"/><property id="2" value="false"/><property id="3" value="false"/></properties></label>
-          <label id="1095" model="1099" text="Sessions logged: 0"><properties><property id="1" value="false"/><property id="2" value="false"/><property id="3" value="false"/></properties></label>
-          <label id="1096" model="1100" text="Space used: 0.0 MB of 20 MB"><properties><property id="1" value="false"/><property id="2" value="false"/><property id="3" value="false"/></properties></label>
-          <label id="1097" model="1101" text="Storage: 0 MB free of 0 MB"><properties><property id="1" value="false"/><property id="2" value="false"/><property id="3" value="false"/></properties></label>
-          <label id="1102" model="1103" text="* Applies after a reboot"><properties><property id="1" value="false"/><property id="2" value="false"/></properties></label>
+          <checkbox id="1091" action="1092" model="1093" text="Ativar registos persistentes *"/>
+          <label id="1094" model="1098" text="Registos desde o último arranque"><properties><property id="1" value="false"/><property id="2" value="false"/><property id="3" value="false"/></properties></label>
+          <label id="1095" model="1099" text="Sessões registadas: 0"><properties><property id="1" value="false"/><property id="2" value="false"/><property id="3" value="false"/></properties></label>
+          <label id="1096" model="1100" text="Espaço usado: 0.0 MB de 20 MB"><properties><property id="1" value="false"/><property id="2" value="false"/><property id="3" value="false"/></properties></label>
+          <label id="1097" model="1101" text="Armazenamento: 0 MB livres de 0 MB"><properties><property id="1" value="false"/><property id="2" value="false"/><property id="3" value="false"/></properties></label>
+          <label id="1102" model="1103" text="* Aplicar após reiniciar"><properties><property id="1" value="false"/><property id="2" value="false"/></properties></label>
         </components>
       </hmiState>
-      <hmiState id="44" parentId="42" textModel="753" text="Reset">
+      <hmiState id="44" parentId="42" textModel="753" text="Repor">
         <components>
           <!-- grey, as iDrive's own question texts: the label disabled (RHMI property 1 = enabled) and not selectable (2) -->
-          <label id="841" model="754" text="Reset all values?"><properties><property id="1" value="false"/><property id="2" value="false"/></properties></label>
-          <button id="842" action="731" model="755" text="Yes"/>
-          <button id="843" action="732" model="756" text="No"/>
+          <label id="841" model="754" text="Repor todas as definições?"><properties><property id="1" value="false"/><property id="2" value="false"/></properties></label>
+          <button id="842" action="731" model="755" text="Sim"/>
+          <button id="843" action="732" model="756" text="Não"/>
         </components>
       </hmiState>
       <!-- About (user 2026-12-07): the header in grey; each slot's version, the one in use marked (the plugin, at the
            page's focus); one button for the slot not in use, greyed out while that slot is empty -->
-      <hmiState id="52" parentId="42" textModel="1027" text="About">
+      <hmiState id="52" parentId="42" textModel="1027" text="Informações">
         <components>
-          <label id="1028" model="1029" text="NBT AACP, CarPlay and Android Auto for BMW NBT"><properties><property id="1" value="false"/><property id="2" value="false"/></properties></label>
-          <label id="1030" model="1031" text="&#169; 2026 Valentin Radu. All rights reserved."><properties><property id="1" value="false"/><property id="2" value="false"/></properties></label>
+          <label id="1028" model="1029" text="NBT AACP, CarPlay e Android Auto para BMW NBT"><properties><property id="1" value="false"/><property id="2" value="false"/></properties></label>
+          <label id="1030" model="1031" text="© 2026 Valentin Radu. Todos os direitos reservados."><properties><property id="1" value="false"/><property id="2" value="false"/></properties></label>
           <label id="1032" model="1033" text="https://github.com/valinet/nbt-android-auto"><properties><property id="1" value="false"/><property id="2" value="false"/></properties></label>
-          <label id="1034" model="1035" text="This is free software, non-commercial use only."><properties><property id="1" value="false"/><property id="2" value="false"/></properties></label>
-          <label id="1040" model="1041" text="Slot A (in use):"><properties><property id="1" value="false"/><property id="2" value="false"/></properties></label>
-          <label id="1042" model="1043" text="Slot B:"><properties><property id="1" value="false"/><property id="2" value="false"/></properties></label>
-          <button id="1044" action="1045" model="1046" text="Reboot and use slot B"/>
+          <label id="1034" model="1035" text="Software gratuito, apenas para uso não comercial."><properties><property id="1" value="false"/><property id="2" value="false"/></properties></label>
+          <label id="1040" model="1041" text="Versão A (em uso):"><properties><property id="1" value="false"/><property id="2" value="false"/></properties></label>
+          <label id="1042" model="1043" text="Versão B:"><properties><property id="1" value="false"/><property id="2" value="false"/></properties></label>
+          <button id="1044" action="1045" model="1046" text="Reiniciar com a versão B"/>
         </components>
       </hmiState>
       <!-- "Reboot head unit and use slot B?" (or A): as page 33 (Yes: page 34 starts the reboot; the plugin writes the
            slot file then), No back to About -->
-      <hmiState id="53" parentId="52" textModel="82" text="Reboot">
+      <hmiState id="53" parentId="52" textModel="82" text="Reiniciar">
         <components>
-          <label id="1050" model="1051" text="Reboot head unit and use slot B?"><properties><property id="1" value="false"/><property id="2" value="false"/></properties></label>
-          <button id="1052" action="1053" model="755" text="Yes"/>
-          <button id="1054" action="1055" model="756" text="No"/>
+          <label id="1050" model="1051" text="Reiniciar a unidade com a versão B?"><properties><property id="1" value="false"/><property id="2" value="false"/></properties></label>
+          <button id="1052" action="1053" model="755" text="Sim"/>
+          <button id="1054" action="1055" model="756" text="Não"/>
         </components>
       </hmiState>
       <!-- Dead reckoning (user 2026-12-15): six grey lines (plugin, at the focus and while it changes; the empty ones
            hidden), then the reset, greyed out while there is nothing learned -->
-      <hmiState id="61" parentId="58" textModel="3102" text="Dead reckoning">
+      <hmiState id="61" parentId="58" textModel="3102" text="Navegação estimada">
         <components>
           <label id="3110" model="3120" text=""><properties><property id="1" value="false"/><property id="2" value="false"/><property id="3" value="false"/></properties></label>
           <label id="3111" model="3121" text=""><properties><property id="1" value="false"/><property id="2" value="false"/><property id="3" value="false"/></properties></label>
@@ -601,38 +601,38 @@
           <label id="3113" model="3123" text=""><properties><property id="1" value="false"/><property id="2" value="false"/><property id="3" value="false"/></properties></label>
           <label id="3114" model="3124" text=""><properties><property id="1" value="false"/><property id="2" value="false"/><property id="3" value="false"/></properties></label>
           <label id="3115" model="3125" text=""><properties><property id="1" value="false"/><property id="2" value="false"/><property id="3" value="false"/></properties></label>
-          <button id="3130" action="3131" model="3132" text="Reset dead reckoning learning"/>
+          <button id="3130" action="3131" model="3132" text="Repor aprendizagem da navegação estimada"/>
         </components>
       </hmiState>
-      <hmiState id="62" parentId="61" textModel="3102" text="Dead reckoning">
+      <hmiState id="62" parentId="61" textModel="3102" text="Navegação estimada">
         <components>
-          <label id="3133" model="3134" text="Reset dead reckoning learning?"><properties><property id="1" value="false"/><property id="2" value="false"/></properties></label>
-          <button id="3135" action="3136" model="755" text="Yes"/>
-          <button id="3137" action="3138" model="756" text="No"/>
+          <label id="3133" model="3134" text="Repor aprendizagem da navegação estimada?"><properties><property id="1" value="false"/><property id="2" value="false"/></properties></label>
+          <button id="3135" action="3136" model="755" text="Sim"/>
+          <button id="3137" action="3138" model="756" text="Não"/>
         </components>
       </hmiState>
       <!-- Uninstall (System > Uninstall): yes leads to page 34 as Reboot's does; the plugin queues the uninstall
            request for the boot service before nbt_reset; No back to page 42 -->
-      <hmiState id="45" parentId="42" textModel="6070" text="Uninstall">
+      <hmiState id="45" parentId="42" textModel="6070" text="Desinstalar">
         <components>
-          <label id="4472" model="6071" text="Uninstall CarPlay / Android Auto support?"><properties><property id="1" value="false"/><property id="2" value="false"/></properties></label>
-          <button id="4475" action="4473" model="755" text="Yes"/>
-          <button id="4476" action="4474" model="756" text="No"/>
+          <label id="4472" model="6071" text="Desinstalar CarPlay / Android Auto?"><properties><property id="1" value="false"/><property id="2" value="false"/></properties></label>
+          <button id="4475" action="4473" model="755" text="Sim"/>
+          <button id="4476" action="4474" model="756" text="Não"/>
         </components>
       </hmiState>
-      <hmiState id="33" parentId="42" textModel="82" text="Reboot">
+      <hmiState id="33" parentId="42" textModel="82" text="Reiniciar">
         <components>
           <!-- grey, as page 44's question -->
-          <label id="87" model="83" text="Reboot head unit now?"><properties><property id="1" value="false"/><property id="2" value="false"/></properties></label>
-          <button id="88" action="81" model="755" text="Yes"/>
-          <button id="844" action="734" model="756" text="No"/>
+          <label id="87" model="83" text="Reiniciar a unidade agora?"><properties><property id="1" value="false"/><property id="2" value="false"/></properties></label>
+          <button id="88" action="81" model="755" text="Sim"/>
+          <button id="844" action="734" model="756" text="Não"/>
         </components>
       </hmiState>
       <!-- nothing selectable: reaching it starts the restart; model 85 shows the result, grey and not a selectable row
            (user 2026-12-07) -->
-      <hmiState id="34" parentId="33" textModel="82" text="Reboot">
+      <hmiState id="34" parentId="33" textModel="82" text="Reiniciar">
         <components>
-          <label id="89" model="85" text="Rebooting ..."><properties><property id="1" value="false"/><property id="2" value="false"/></properties></label>
+          <label id="89" model="85" text="A reiniciar ..."><properties><property id="1" value="false"/><property id="2" value="false"/></properties></label>
         </components>
       </hmiState>
     </hmiStates>

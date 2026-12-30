@@ -699,10 +699,10 @@ static void testMenu() {
     string j = menu::json('a');
     check("defaults", j.find("\"712\":1,") != string::npos && j.find("\"4404\":0,") != string::npos && chosen(j, 4007, 1) && !chosen(j, 4007, 0) && j.find("\"931\":0,\"1105\":150}") != string::npos);
     check("greyed", j.find("\"greyed\":[3100,") != string::npos && j.find(",845") == string::npos && j.find(",4403") == string::npos && j.find(",1044]") != string::npos);
-    check("the slots", j.find("Slot A: empty") != string::npos && j.find("\"1046\":\"Reboot and use slot B\"") != string::npos && j.find("\"1098\"") == string::npos);
-    check("a row with its value: what it shows and the page it opens", j.find("\"4000\":{\"opens\":46,\"rows\":[[\"Bring session to front\",\"Only at startup\"]]}") != string::npos &&
-                                                                    j.find("\"4140\":{\"opens\":74,\"rows\":[[\"Overlay\",\"None\"]]}") != string::npos &&
-                                                                    j.find("\"4150\":{\"opens\":78,\"rows\":[[\"Overlay the following info:\",\"None\"]]}") != string::npos);
+    check("the slots", j.find("Slot A: empty") != string::npos && j.find("\"1046\":\"Reiniciar com a versão B\"") != string::npos && j.find("\"1098\"") == string::npos);
+    check("a row with its value: what it shows and the page it opens", j.find("\"4000\":{\"opens\":46,\"rows\":[[\"Abrir sessão automaticamente\",\"Só no arranque\"]]}") != string::npos &&
+                                                                    j.find("\"4140\":{\"opens\":74,\"rows\":[[\"Painel de informações\",\"Nenhum\"]]}") != string::npos &&
+                                                                    j.find("\"4150\":{\"opens\":78,\"rows\":[[\"Informações a mostrar:\",\"Nenhum\"]]}") != string::npos);
     check("a box whose file means off", menu::act(712, 0, false, 'a') == menu::kDone && Has::f(pkg + "/hold-back-off") && menu::act(712, 1, false, 'a') == menu::kDone && !Has::f(pkg + "/hold-back-off"));
     // "Show speed limit" (owner 2026-12-21: one tick): decoder.speedlimit "both"; an older choice's word counts as on
     check("the speed limit", menu::act(4404, 1, false, 'a') == menu::kDone && theFile(pkg + "/decoder.speedlimit") == "both\n" && menu::json('a').find("\"4404\":1") != string::npos &&
@@ -711,16 +711,16 @@ static void testMenu() {
     check("the speed limit: an older choice is on", menu::json('a').find("\"4404\":1") != string::npos);
     menu::act(1131, 0, false, 'a');
     check("the speed limit greyed while the directions are off", menu::json('a').find(",4403") != string::npos);
-    check("a selection page: its options, each with what it does", j.find("\"4127\":{\"action\":4129,\"one\":1,\"rows\":[[1,\"Automatic\",\"Maintains connection only for Android Auto\"],"
-                                                                          "[0,\"Always\",\"Maintains connection for CarPlay and Android Auto\"]]}") != string::npos);
-    check("the playback methods", j.find("\"4067\":{\"action\":4069,\"one\":1,\"rows\":[[1,\"Automatic\",\"Override Online Entertainment (F3)\"],[0,\"Legacy\",\"Override Rear-seat Entertainment (F6)\"]]}") != string::npos);
+    check("a selection page: its options, each with what it does", j.find("\"4127\":{\"action\":4129,\"one\":1,\"rows\":[[1,\"Automático\",\"Mantém ligação apenas no Android Auto\"],"
+                                                                          "[0,\"Sempre\",\"Mantém ligação no CarPlay e Android Auto\"]]}") != string::npos);
+    check("the playback methods", j.find("\"4067\":{\"action\":4069,\"one\":1,\"rows\":[[1,\"Automático\",\"Usa entretenimento online (F3)\"],[0,\"Alternativo\",\"Usa entretenimento traseiro (F6)\"]]}") != string::npos);
     check("a selection page: no such option", menu::act(4129, 2, false, 'a') == menu::kUnknown && menu::act(4129, -1, false, 'a') == menu::kUnknown && !Has::f(pkg + "/maintain-bt-on"));
     menu::act(1131, 1, false, 'a');
     // "Overlay": the files nbt_knob's overlaySet() keeps, and the session that runs
     update::put(ram + "/nbt-aa-panel-off", "", 0644);
     menu::act(4149, 0, false, 'a');
     check("overlay: Trip", Has::f(pkg + "/panel-at-start") && !Has::f(pkg + "/decoder.panelsize") && !Has::f(pkg + "/decoder.panelpage2") && !Has::f(ram + "/nbt-aa-panel-off") && !Has::f(ram + "/nbt-aa-panel-page2") &&
-                           chosen(menu::json('a'), 4147, 0) && menu::json('a').find("[\"Overlay\",\"Trip\"]") != string::npos);
+                           chosen(menu::json('a'), 4147, 0) && menu::json('a').find("[\"Painel de informações\",\"Viagem\"]") != string::npos);
     menu::act(4149, 1, false, 'a');
     check("overlay: Vehicle", Has::f(pkg + "/panel-at-start") && Has::f(pkg + "/decoder.panelpage2") && Has::f(ram + "/nbt-aa-panel-page2") && chosen(menu::json('a'), 4147, 1));
     menu::act(4149, 2, false, 'a');
@@ -728,7 +728,7 @@ static void testMenu() {
     menu::act(4149, 3, false, 'a');
     check("overlay: None", !Has::f(pkg + "/panel-at-start") && Has::f(ram + "/nbt-aa-panel-off") && chosen(menu::json('a'), 4147, 3));
     check("the overlay's side", menu::act(4407, 1, false, 'a') == menu::kDone && Has::f(pkg + "/decoder.altoverlay") && menu::act(4407, 0, false, 'a') == menu::kDone && !Has::f(pkg + "/decoder.altoverlay"));
-    check("a selection", menu::act(4029, 2, false, 'a') == menu::kDone && theFile(pkg + "/drive-side") == "right\n" && menu::json('a').find("[\"Driver side\",\"Right-hand\"]") != string::npos &&
+    check("a selection", menu::act(4029, 2, false, 'a') == menu::kDone && theFile(pkg + "/drive-side") == "right\n" && menu::json('a').find("[\"Lado do condutor\",\"Direita\"]") != string::npos &&
                          menu::act(4029, 0, false, 'a') == menu::kDone && !Has::f(pkg + "/drive-side"));
     // "Layout": two files, MINI over split800
     check("layout: Split screen", menu::act(4109, 1, false, 'a') == menu::kDone && Has::f(pkg + "/split800") && !Has::f(pkg + "/mini-screen") && chosen(menu::json('a'), 4107, 1));
@@ -743,7 +743,7 @@ static void testMenu() {
     check("BMW app", menu::act(4169, 1, false, 'a') == menu::kDone && theFile(pkg + "/bmw-app") == "menu\n" && menu::act(4169, 2, false, 'a') == menu::kDone && theFile(pkg + "/bmw-app") == "fav8\n" &&
                      menu::act(4169, 3, false, 'a') == menu::kDone && theFile(pkg + "/bmw-app") == "none\n" && menu::act(4169, 0, false, 'a') == menu::kDone && !Has::f(pkg + "/bmw-app"));
     // "Forward buttons": a list, a row's push switches its tick
-    check("forward buttons", j.find("\"4170\":{\"action\":4172,\"rows\":[[0,\"MEDIA button\",\"Opens current music app\"],") != string::npos &&
+    check("forward buttons", j.find("\"4170\":{\"action\":4172,\"rows\":[[0,\"Botão MEDIA\",\"Abre a aplicação de música atual\"],") != string::npos &&
                              menu::act(4172, 3, false, 'a') == menu::kDone && Has::f(pkg + "/push-long-home") && menu::act(4172, 0, false, 'a') == menu::kDone && Has::f(pkg + "/media-to-phone") &&
                              menu::act(4172, 0, false, 'a') == menu::kDone && !Has::f(pkg + "/media-to-phone") && menu::act(4172, 4, false, 'a') == menu::kUnknown);
     check("controller touchpad", menu::act(909, 1, false, 'a') == menu::kDone && Has::f(pkg + "/touchpad") && menu::act(909, 0, false, 'a') == menu::kDone && !Has::f(pkg + "/touchpad"));
